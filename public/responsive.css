@@ -1,0 +1,169 @@
+@media (min-width: 1500px) {
+  main {
+    padding-top: 36px;
+  }
+
+
+}
+
+@media (max-width: 1099px) {
+  .workspace-grid {
+    grid-template-columns: minmax(230px, .8fr) minmax(340px, 1.2fr);
+  }
+
+  .inspector {
+    grid-column: 1 / -1;
+  }
+
+  .inspector-empty {
+    padding: 15px;
+  }
+
+  .evidence-steps {
+    display: flex;
+    justify-content: space-around;
+    margin: 20px 0;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+
+  #connection, .runtime {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 24px;
+  }
+
+  main {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+
+}
+
+@media (max-width: 719px) {
+  .topbar {
+    padding: 15px 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 22px;
+  }
+
+  .product-name {
+    font-size: 12px;
+  }
+
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  main {
+    padding: 22px 16px;
+  }
+
+  .hero {
+    padding: 24px 0;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .metric {
+    padding: 14px;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-heading {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .workspace-heading h2 {
+    font-size: 18px;
+  }
+
+  .clock {
+    font-size: 10px;
+    white-space: nowrap;
+    padding: 8px;
+  }
+
+  .clock strong {
+    display: block;
+    margin: 0;
+  }
+
+  .inspector {
+    display: none;
+  }
+
+  .inspector.modal-open {
+    display: block;
+    position: fixed;
+    inset: 16px;
+    z-index: 50;
+    overflow-y: auto;
+    box-shadow: 0 0 0 100vmax #0f172a99;
+  }
+
+  #close-detail {
+    display: block;
+    margin-left: auto;
+  }
+
+  .inspector .live-label {
+    display: none;
+  }
+
+  .activity .panel-heading {
+    flex-wrap: wrap;
+  }
+
+  .activity-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .activity-empty strong {
+    display: block;
+    margin: 8px 0;
+  }
+
+  footer {
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 20px 16px;
+  }
+
+  .evidence-steps {
+    display: block;
+  }
+
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+
+}
