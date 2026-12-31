@@ -1,15 +1,16 @@
 export async function api(path, input) {
   let response;
+  let data;
   try {
     response = await fetch(`/api/${path}`, input === undefined ? {} : {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(input)
     });
+    data = await response.json();
   } catch {
-    throw new Error('Local backend disconnected. Your input is preserved. Use Run diagnostic to retry.');
+    throw new Error('Local backend unavailable. Your input is preserved. Use Run diagnostic to retry.');
   }
-  const data = await response.json();
   if (!response.ok && !data.errors) throw new Error(data.error || 'Local request failed');
   return data;
 }
