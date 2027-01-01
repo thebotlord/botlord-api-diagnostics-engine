@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+      Botlord · API Diagnostics Engine
+    </title>
+    <link rel="stylesheet" href="/styles.css">
+    <link rel="stylesheet" href="/workspace.css">
+    <link rel="stylesheet" href="/evidence.css">
+    <link rel="stylesheet" href="/responsive.css">
+    <script type="module" src="/app.js">
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">
+      Skip to workspace
+    </a>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Botlord home">
+        <span class="brand-icon">
+          b
+          <span>
+            ›
+          </span>
+        </span>
+        botlord
+        <span class="brand-divider">
+          /
+        </span>
+        <span class="product-name">
+          Diagnostics Engine
+        </span>
+      </a>
+      <div class="header-actions">
+        <span class="local-badge">
+          ◉ Synthetic · Local only
+        </span>
+        <span id="connection">
+          ● Connecting
+        </span>
+        <button id="reset" class="header-button">
+          ↺ Reset workspace
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <div class="breadcrumb">
+        WORKSPACE
+        <span>
+          /
+        </span>
+        API DIAGNOSTICS
+      </div>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <div class="eyebrow">
+            REPRODUCE. INVESTIGATE. RESOLVE.
+          </div>
+          <h1 id="hero-title">
+            Clarity on every failure.
+          </h1>
+          <p>
+            A controlled environment for complex messaging incidents.
+            <br>
+            Reproduce the symptom. Follow the evidence. Find the recovery.
+          </p>
+        </div>
+        <div class="runtime">
+          <span class="runtime-icon">
+            ⌘
+          </span>
+          <div>
+            <strong>
+              Deterministic by design
+            </strong>
+            <span>
+              Scenario v1.0 · Seed 179
+            </span>
+            <span>
+              No external services. No real messages.
+            </span>
+          </div>
+        </div>
+      </section>
+      <section id="metrics" class="metrics" aria-label="Workspace metrics">
+      </section>
+      <div class="workspace-heading">
+        <div>
+          <h2>
+            Investigation workspace
+          </h2>
+          <p>
+            Choose a case to start a reproducible investigation.
+          </p>
+        </div>
+        <span class="clock">
+          ◷ Logical clock
+          <strong id="clock">
+            T+000s
+          </strong>
+        </span>
+      </div>
+      <div class="workspace-grid">
+        <section class="panel library" aria-labelledby="library-title">
+          <div class="panel-heading">
+            <h3 id="library-title">
+              Scenario library
+            </h3>
+            <span class="count">
+              05
+            </span>
+          </div>
+          <p class="panel-subtitle">
+            VERSIONED FAILURE FIXTURES
+          </p>
+          <div id="scenarios">
+          </div>
+          <div class="library-note">
+            <span>
+              ⌁
+            </span>
+            <strong>
+              Safe to break things.
+            </strong>
+            <p>
+              Every request, credential and delivery event stays in this local workspace.
+            </p>
+          </div>
+        </section>
+        <section class="panel composer" aria-labelledby="composer-title">
+          <div class="panel-heading">
+            <h3 id="composer-title">
+              Request composer
+            </h3>
+            <span class="method">
+              POST
+              <span>
+                /v1/messages
+              </span>
+            </span>
+          </div>
+          <div class="case-context">
+            <span id="case-tag" class="tiny-label">
+              CASE 01
+            </span>
+            <strong id="case-title">
+              Expired credentials
+            </strong>
+            <p id="case-description">
+            </p>
+          </div>
+          <form id="composer" novalidate>
+            <label for="recipient">
+              Synthetic recipient
+              <span>
+                REQUIRED
+              </span>
+            </label>
+            <input id="recipient" name="recipient" value="sim_demo_recipient" aria-describedby="recipient-error">
+            <small id="recipient-error" class="field-error">
+            </small>
+            <label for="body">
+              Message body
+              <span id="body-count">
+                72 / 320
+              </span>
+            </label>
+            <textarea id="body" name="body" rows="3" aria-describedby="body-error">
+              Your verification code is 482913. This is a synthetic diagnostic message.
+            </textarea>
+            <small id="body-error" class="field-error">
+            </small>
+            <div class="label-row">
+              <label for="credential">
+                Fixture credential
+              </label>
+              <button type="button" id="rotate" class="text-button">
+                ↻ Rotate fixture
+              </button>
+            </div>
+            <select id="credential" name="credential" aria-describedby="credential-error">
+              <option value="fixture_expired">
+                fixture_expired
+              </option>
+              <option value="fixture_valid_v1">
+                fixture_valid_v1
+              </option>
+            </select>
+            <small id="credential-error" class="field-error">
+            </small>
+            <div class="form-pair">
+              <div>
+                <label for="key">
+                  Idempotency key
+                </label>
+                <input id="key" name="key" value="diag-auth-001" aria-describedby="key-error">
+                <small id="key-error" class="field-error">
+                </small>
+              </div>
+              <div>
+                <label for="burst">
+                  Burst size
+                </label>
+                <input id="burst" name="burst" type="number" min="1" max="8" value="1" aria-describedby="burst-error">
+                <small id="burst-error" class="field-error">
+                </small>
+              </div>
+            </div>
+            <button class="primary submit" id="submit" type="submit">
+              <span>
+                ▶
+              </span>
+              Run diagnostic
+              <span class="shortcut">
+                LOCAL
+              </span>
+            </button>
+            <p class="form-hint">
+              Requests are simulated. Outcomes follow the logical clock.
+            </p>
+          </form>
+          <div class="recovery">
+            <span class="tiny-label">
+              RECOVERY CONTROLS
+            </span>
+            <div>
+              <button id="retry" disabled>
+                ↻ Retry last request
+              </button>
+              <button id="advance" disabled>
+                ◷ Advance +10s
+              </button>
+            </div>
+            <p id="recovery-help">
+              Run a diagnostic to unlock recovery controls.
+            </p>
+          </div>
+        </section>
+        <aside id="inspector" class="panel inspector" aria-labelledby="inspector-title">
+          <div class="panel-heading">
+            <h3 id="inspector-title">
+              Evidence inspector
+            </h3>
+            <button id="close-detail" aria-label="Close evidence">
+              ×
+            </button>
+            <span class="live-label">
+              ● LIVE
+            </span>
+          </div>
+          <div id="detail-content" class="detail-content">
+          </div>
+        </aside>
+      </div>
+      <section class="panel activity" aria-labelledby="activity-title">
+        <div class="panel-heading">
+          <div class="activity-title">
+            <h3 id="activity-title">
+              Recent activity
+            </h3>
+            <span id="event-count" class="count">
+              0 events
+            </span>
+          </div>
+          <div class="activity-controls">
+            <label class="sr-only" for="filter">
+              Filter activity
+            </label>
+            <select id="filter">
+              <option value="all">
+                All events
+              </option>
+              <option value="request">
+                API requests
+              </option>
+              <option value="webhook">
+                Webhooks
+              </option>
+              <option value="errors">
+                Errors
+              </option>
+            </select>
+            <button id="export" disabled>
+              ↓ Export evidence
+            </button>
+          </div>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>
+                  EVENT / OUTCOME
+                </th>
+                <th>
+                  CORRELATION ID
+                </th>
+                <th>
+                  LOGICAL TIME
+                </th>
+                <th>
+                  EVIDENCE
+                </th>
+              </tr>
+            </thead>
+            <tbody id="timeline">
+            </tbody>
+          </table>
+        </div>
+        <div id="activity-empty" class="activity-empty">
+          ⌁
+          <strong>
+            Your investigation starts here.
+          </strong>
+          Run a diagnostic to capture the first piece of evidence.
+        </div>
+      </section>
+      <p id="notice" class="notice" role="status" aria-live="polite">
+        Workspace ready. Select a scenario and run a diagnostic.
+      </p>
+    </main>
+    <footer>
+      <span>
+        <strong>
+          botlord
+        </strong>
+        / API Diagnostics Engine
+      </span>
+      <span>
+        LOCAL RUNTIME
+        <span class="footer-dot">
+          ●
+        </span>
+        ALL DATA IS SYNTHETIC
+      </span>
+    </footer>
+    <dialog id="reset-dialog">
+      <h2>
+        Reset this workspace?
+      </h2>
+      <p>
+        This clears local evidence and restores the seed, clock and fixture credentials.
+      </p>
+      <div class="dialog-actions">
+        <button id="cancel-reset">
+          Keep investigating
+        </button>
+        <button id="confirm-reset" class="primary">
+          Reset workspace
+        </button>
+      </div>
+    </dialog>
+  </body>
+</html>
